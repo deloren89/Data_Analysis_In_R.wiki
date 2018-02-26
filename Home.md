@@ -1,1 +1,3 @@
-Welcome to the Data_Analysis_In_R wiki!
+#Stepik #data_analysis
+
+https://stepik.org/course/129/syllabus
