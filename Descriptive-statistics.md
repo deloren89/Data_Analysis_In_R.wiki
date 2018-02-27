@@ -19,18 +19,18 @@ _descriptions_stat <- aggregate(cbind(hp, disp) ~ am, mtcars, sd)_
 2. Для подсчета числа непропущенных наблюдений воспользуйтесь записью с помощью формулы, при которой пропущенные значения не учитываются:
 aggregate(y ~ x + z , data, FUN)
 
-_df <- subset(airquality, Month%in%c(7,8,9)) _
+_df <- subset(airquality, Month%in%c(7,8,9))_
 _result <- aggregate(Ozone ~ Month,df,length)_
 
 Примените функцию describeBy к количественным переменным данных airquality, группируя наблюдения по переменной Month.  Чему равен коэффициент асимметрии (skew) переменной Wind в восьмом месяце?
 В графу с ответом требуется ввести только число. Десятичный разделитель - запятая: например 12,6
 
-_descr2  <- describeBy(x = airquality, group = airquality$Month )_
+_descr2  <- describeBy(x = airquality, group = airquality$Month )_ </br>
 or
 _describeBy(airquality$Wind, airquality$Month == 8)$'TRUE'['skew']_
 
 Обратимся к встроенным данным iris. Соотнесите значения стандартного отклонения переменных.
-_sd(df$Sepal.Length,  na.rm = T)_
-_sd(df$Sepal.Width,  na.rm = T)_
-_sd(df$Petal.Length,  na.rm = T)_
-_sd(df$Petal.Width,  na.rm = T)_
+_sd(df$Sepal.Length,  na.rm = T) </br>
+sd(df$Sepal.Width,  na.rm = T) </br>
+sd(df$Petal.Length,  na.rm = T) </br>
+sd(df$Petal.Width,  na.rm = T)_ </br>
