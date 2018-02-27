@@ -25,6 +25,12 @@ _result <- aggregate(Ozone ~ Month,df,length)_
 Примените функцию describeBy к количественным переменным данных airquality, группируя наблюдения по переменной Month.  Чему равен коэффициент асимметрии (skew) переменной Wind в восьмом месяце?
 В графу с ответом требуется ввести только число. Десятичный разделитель - запятая: например 12,6
 
-_descr2  <- describeBy(x = airquality, group = airquality$Month )
-**or**
-describeBy(airquality$Wind, airquality$Month == 8)$'TRUE'['skew']_
+_descr2  <- describeBy(x = airquality, group = airquality$Month )_
+or
+_describeBy(airquality$Wind, airquality$Month == 8)$'TRUE'['skew']_
+
+Обратимся к встроенным данным iris. Соотнесите значения стандартного отклонения переменных.
+_sd(df$Sepal.Length,  na.rm = T)_
+_sd(df$Sepal.Width,  na.rm = T)_
+_sd(df$Petal.Length,  na.rm = T)_
+_sd(df$Petal.Width,  na.rm = T)_
