@@ -30,6 +30,7 @@ or
 _describeBy(airquality$Wind, airquality$Month == 8)$'TRUE'['skew']_
 
 Обратимся к встроенным данным iris. Соотнесите значения стандартного отклонения переменных.
+
 _sd(df$Sepal.Length,  na.rm = T) </br>
 sd(df$Sepal.Width,  na.rm = T) </br>
 sd(df$Petal.Length,  na.rm = T) </br>
