@@ -31,10 +31,10 @@ _describeBy(airquality$Wind, airquality$Month == 8)$'TRUE'['skew']_
 
 * Обратимся к встроенным данным iris. Соотнесите значения стандартного отклонения переменных.
 
-_sd(df$Sepal.Length,  na.rm = T) </br>
-sd(df$Sepal.Width,  na.rm = T) </br>
-sd(df$Petal.Length,  na.rm = T) </br>
-sd(df$Petal.Width,  na.rm = T)_ </br>
+_sd(df$Sepal.Length,  na.rm = T) <br/>
+sd(df$Sepal.Width,  na.rm = T) <br/>
+sd(df$Petal.Length,  na.rm = T) <br/>
+sd(df$Petal.Width,  na.rm = T)_ <br/>
 
 
 * В переменной my_vector сохранен вектор с пропущенными значениями. Вам нужно создать новый вектор fixed_vector, в котором все пропущенные значения вектора my_vector будут заменены на среднее значение по имеющимся наблюдениям.
@@ -48,3 +48,35 @@ sd(df$Petal.Width,  na.rm = T)_ </br>
 Попробуйте решить это задание при помощи этой функции.
 
 _fixed_vector <- replace(my_vector, is.na(my_vector), mean(my_vector, na.rm = T))_
+
+* При помощи функции ggplot() или boxplot() постройте график boxplot, используя встроенные в R данные airquality. По оси x отложите номер месяца, по оси y — значения переменной Ozone.
+На графике boxplot отдельными точками отображаются наблюдения, отклоняющиеся от 1 или 3 квартиля больше чем на полтора межквартильных размаха. Сколько таких наблюдений присутствует в сентябре (месяц №9)?
+Обратите внимание, что для корректного отображения графика ggplot ожидает факторную переменную по оси x.
+
+_boxplot( airquality$Ozone ~ airquality$Month )_ <br/>
+_boxplot(Ozone~Month, airquality, xlab="Month", ylab="Ozone")_
+
+* Используем знакомые нам данные mtcars. 
+Нужно построить scatterplot с помощью ggplot из ggplot2, по оси x которого будет mpg, по оси y - disp, а цветом отобразить переменную (hp).
+Полученный график нужно сохранить в переменную plot1. Таким образом в ответе должен быть скрипт:
+plot1 <- ggplot(data, aes())+
+ geom_****()
+
+_plot1 <- ggplot(df, aes(x= mpg, y= disp, col = hp))+_
+  _geom_point()_
+
+* Студент Ярослав очень любит строить графики в R. Основываясь на данных iris он хочет построить следующий график:
+Scatterplot (диаграмма рассеивания), где по оси X будет отложена переменная Sepal.Length,  по оси Y переменная  Sepal.Width. За цвет точек будет отвечать переменная  Species, а за размер точек переменная Petal.Length.
+Ярослав написал следующую команду
+ggplot(aes(Sepal.Length, Sepal.Width, col = Species)) +
+ geom_point(iris, size = Petal.Length)
+Однако построить желаемый график не удается! Укажите, какие ошибки совершил Ярослав и попробуйте построить данный график самостоятельно.
+Возможно несколько правильных ответов.
+
+_Первым аргументом функции ggplot() должны быть данные iris_ <br/>
+ _Переменная, отвечающая за размер точек должна быть указана внутри функции aes()_ <br/>
+
+_ggplot(iris, aes(Sepal.Length, Sepal.Width, col = Species)) +_
+  _geom_point(aes(size = Petal.Length))_
+
+
