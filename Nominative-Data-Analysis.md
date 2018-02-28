@@ -6,4 +6,14 @@ HairEyeColor[ , ,'Male']
 
 _male <- HairEyeColor[ , ,'Male']_ <br/>
 _str <- prop.table(male, 2)_ <br/>
-_red_men <- str[3,2]_
+_red_men <- str[3,2]_ <br/>
+OR <br/>
+_prop.table(HairEyeColor[ , ,'Male'],2)['Red','Blue']_ <br/>
+OR <br/>
+_t1 <- prop.table(HairEyeColor[, , 'Male'], 2)_ <br/>
+_red_men <- (t1['Red','Blue'])_ <br/>
+
+* C таблицами, как и с матрицами, можно совершать разные арифметические операции, например, суммировать все элементы таблицы.
+Напишите число зеленоглазых женщин в наборе данных HairEyeColor.
+
+_sum(HairEyeColor[,,'Female'][,'Green'])_
